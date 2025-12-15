@@ -1,7 +1,7 @@
 {
-  "name": "vite-plugin-tenoxui-beta",
-  "description": "TenoxUI integration for vite",
-  "version": "0.1.0-alpha.7",
+  "name": "@tofui/vite-plugin",
+  "description": "Tofui integration for vite",
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",

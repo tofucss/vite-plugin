@@ -1,4 +1,4 @@
-import config from './tenoxui.config.js'
+import config from './tofui.config.js'
 import { init } from 'tofui'
 
 const { ui } = init(config)
