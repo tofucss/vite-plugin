@@ -1,0 +1,64 @@
+{
+  "name": "vite-plugin-tenoxui-beta",
+  "description": "TenoxUI integration for vite",
+  "version": "0.1.0-alpha.7",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:plugin": "vite build -c vite-plugin.config.js",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "files": [
+    "plugin",
+    "index.d.ts",
+    "!plugin/vite.svg",
+    "package.json",
+    "README.md"
+  ],
+  "types": "./index.d.ts",
+  "main": "./plugin/index.cjs.js",
+  "module": "./plugin/index.es.js",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "require": "./plugin/index.cjs.js",
+      "import": "./plugin/index.es.js"
+    }
+  },
+  "peerDependencies": {
+    "@tenoxui/core": ">=3.0.0-alpha.5",
+    "@tenoxui/plugin-moxie": ">=1.0.0-alpha.14"
+  },
+  "peerDependenciesMeta": {
+    "@tenoxui/core": {
+      "optional": false
+    },
+    "@tenoxui/plugin-moxie": {
+      "optional": false
+    }
+  },
+  "dependencies": {
+    "@rollup/pluginutils": "^5.1.4",
+    "fast-glob": "^3.3.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.25.0",
+    "@nguraijs/core": "^0.2.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "eslint": "^9.25.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "globals": "^16.0.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tofui": "^0.1.1",
+    "vite": "^6.3.5",
+    "vite-plugin-inspect": "^11.1.0",
+    "vitest": "^3.2.4"
+  },
+  "packageManager": "pnpm@10.11.0+sha512.6540583f41cc5f628eb3d9773ecee802f4f9ef9923cc45b69890fb47991d4b092964694ec3a4f738a420c918a333062c8b925d312f42e4f0c263eb603551f977"
+}
