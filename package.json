@@ -1,7 +1,7 @@
 {
   "name": "@tofui/vite-plugin",
   "description": "Tofui integration for vite",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -25,18 +25,6 @@
       "types": "./index.d.ts",
       "require": "./plugin/index.cjs.js",
       "import": "./plugin/index.es.js"
-    }
-  },
-  "peerDependencies": {
-    "@tenoxui/core": ">=3.0.0-alpha.5",
-    "@tenoxui/plugin-moxie": ">=1.0.0-alpha.14"
-  },
-  "peerDependenciesMeta": {
-    "@tenoxui/core": {
-      "optional": false
-    },
-    "@tenoxui/plugin-moxie": {
-      "optional": false
     }
   },
   "dependencies": {

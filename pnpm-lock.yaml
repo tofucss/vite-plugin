@@ -11,12 +11,6 @@ importers:
       '@rollup/pluginutils':
         specifier: ^5.1.4
         version: 5.1.4(rollup@4.41.1)
-      '@tenoxui/core':
-        specifier: '>=3.0.0-alpha.5'
-        version: 3.0.0-alpha.5(@tenoxui/moxie@0.7.1)
-      '@tenoxui/plugin-moxie':
-        specifier: '>=1.0.0-alpha.14'
-        version: 1.0.0-alpha.14(@tenoxui/core@3.0.0-alpha.5(@tenoxui/moxie@0.7.1))
       fast-glob:
         specifier: ^3.3.3
         version: 3.3.3
@@ -510,22 +504,6 @@ packages:
     resolution: {integrity: sha512-Wq2zpapRYLfi4aKxf2Xff0tN+7slj2d4R87WEzqw7ZLsVvO5zwYCIuEGSZYiK41+GlwUo1HiR+GdkLEJnCKTCw==}
     cpu: [x64]
     os: [win32]
-
-  '@tenoxui/core@3.0.0-alpha.5':
-    resolution: {integrity: sha512-LI107g8i5POOzlAbU+PhEgse6WuIFoaLdptbYE2DWBJeDEKUGSRX5nBJaYgReE1awNgXvPvx5RuDDoaTQ3xyYg==}
-    peerDependencies:
-      '@tenoxui/moxie': '>=0.7.0'
-
-  '@tenoxui/moxie@0.7.1':
-    resolution: {integrity: sha512-lP/1ZnX3W6x9CIFAelvbLdUyjZ+E5jdqr3CgstBf6O4s+oKHSzpuyCK1AtiBroz48D6/SYgzSr6rAgB9dF3MTA==}
-
-  '@tenoxui/plugin-moxie@1.0.0-alpha.14':
-    resolution: {integrity: sha512-PEDIF0ZJvOsM1zrIfseOsTI2JZhTQLFOQ6JCBkkGcDZ6uQ6TCmZR/uTc7hwujgvNJoQ3YRxHSGf+VVR943NDvA==}
-    peerDependencies:
-      '@tenoxui/core': 3.0.0-alpha.5
-
-  '@tenoxui/types@0.1.2':
-    resolution: {integrity: sha512-Vvmcj5qN9qqEnGjBx3S3fQD3yty2RdMG2qtssQywBdEbX9ast1nuHCe60ML4q3+40Dfz2LMRh4Ny7vzGta5xPA==}
 
   '@types/babel__core@7.20.5':
     resolution: {integrity: sha512-qoQprZvz5wQFJwMDqeseRXWv3rqMvhgpbXFfVyWhbx9X47POIA6i/+dXefEmZKoAgOaTdaIgNSMqMIU61yRyzA==}
@@ -1675,21 +1653,6 @@ snapshots:
 
   '@rollup/rollup-win32-x64-msvc@4.41.1':
     optional: true
-
-  '@tenoxui/core@3.0.0-alpha.5(@tenoxui/moxie@0.7.1)':
-    dependencies:
-      '@tenoxui/moxie': 0.7.1
-      '@tenoxui/types': 0.1.2
-
-  '@tenoxui/moxie@0.7.1':
-    dependencies:
-      '@tenoxui/types': 0.1.2
-
-  '@tenoxui/plugin-moxie@1.0.0-alpha.14(@tenoxui/core@3.0.0-alpha.5(@tenoxui/moxie@0.7.1))':
-    dependencies:
-      '@tenoxui/core': 3.0.0-alpha.5(@tenoxui/moxie@0.7.1)
-
-  '@tenoxui/types@0.1.2': {}
 
   '@types/babel__core@7.20.5':
     dependencies:
