@@ -13,11 +13,26 @@ const RESOLVED_VIRTUAL_MODULE_ID = '\0' + VIRTUAL_MODULE_ID
 const VIRTUAL_MODULE_ID_BUILD = 'virtual:tofui.css'
 const RESOLVED_VIRTUAL_MODULE_ID_BUILD = '\0' + VIRTUAL_MODULE_ID_BUILD
 const DEFAULT_FILE_EXT = '**/*.{html,js,jsx,ts,tsx,vue,svelte}'
+const DEFAULT_EXCLUDE = ['**/node_modules/**']
 const FILE_CACHE_MAX_SIZE = 1000
 const fileContentCache = new Map()
 
+function normalizeInclude(value) {
+  if (Array.isArray(value)) return value.length > 0 ? value : [DEFAULT_FILE_EXT]
+  if (typeof value === 'string' && value.length > 0) return [value]
+  return [DEFAULT_FILE_EXT]
+}
+
+function normalizeExclude(value) {
+  if (Array.isArray(value)) return value
+  if (typeof value === 'string') return value ? [value] : []
+  return [...DEFAULT_EXCLUDE]
+}
+
 export function VitePlugin() {
   let config = {}
+  let includePatterns = [DEFAULT_FILE_EXT]
+  let excludePatterns = [...DEFAULT_EXCLUDE]
   let includeFilter = () => true
   let tofui = null
   let tof = null
@@ -86,16 +101,19 @@ export function VitePlugin() {
           throw extractorError
         }
 
-        const { include = [DEFAULT_FILE_EXT], exclude } = config
-        includeFilter = createFilter(include, exclude)
+        includePatterns = normalizeInclude(config.include)
+        excludePatterns = normalizeExclude(config.exclude)
+        includeFilter = createFilter(includePatterns, excludePatterns)
       } else {
         console.warn('⚠️ Config file not found, using default configuration')
         config = {
           include: [DEFAULT_FILE_EXT],
-          exclude: ['node_modules/**'],
+          exclude: [...DEFAULT_EXCLUDE],
           css: {}
         }
-        includeFilter = createFilter(config.include, config.exclude)
+        includePatterns = [...config.include]
+        excludePatterns = [...config.exclude]
+        includeFilter = createFilter(includePatterns, excludePatterns)
 
         // Initialize with empty config
         tofui = Tofu({}).ui
@@ -103,9 +121,15 @@ export function VitePlugin() {
     } catch (error) {
       console.error('❌ Error loading Tofui config:', error.message)
       // Fallback to minimal working config
-      config = { include: [DEFAULT_FILE_EXT], css: {} }
+      config = {
+        include: [DEFAULT_FILE_EXT],
+        exclude: [...DEFAULT_EXCLUDE],
+        css: {}
+      }
+      includePatterns = [...config.include]
+      excludePatterns = [...config.exclude]
       tofui = Tofu({}).ui
-      includeFilter = createFilter(config.include)
+      includeFilter = createFilter(includePatterns, excludePatterns)
     }
   }
 
@@ -130,15 +154,11 @@ export function VitePlugin() {
     scanPromise = (async () => {
       try {
         allClassNames.clear()
-        const patterns =
-          Array.isArray(config.include) && config.include.length > 0
-            ? config.include
-            : [DEFAULT_FILE_EXT]
-
-        const files = await fg(patterns, {
-          ignore: config.exclude || ['node_modules/**'],
+        const files = await fg(includePatterns, {
+          ignore: excludePatterns,
           absolute: true,
-          onlyFiles: true
+          onlyFiles: true,
+          dot: true
         })
 
         const processPromises = files.map(async (file) => {
